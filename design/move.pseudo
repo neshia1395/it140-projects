@@ -8,18 +8,55 @@
 # keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
 
 # TODO 1: Identify the information the movement process needs.
-# Consider the player's current room and movement command.
+SET current_room = "Island Landing Beach"
+SET movement_command = ""
+SET next_room = ""
 
 # TODO 2: Prompt for and receive the player's movement command.
+OUTPUT "Which direction would you like to go?"
+OUTPUT "Enter north, south, east, or west."
 
 # TODO 3: Validate whether the requested movement is possible from the
 # current room. Show the decision clearly.
 
+IF movement_command is a valid direction from current_room THEN 
+
 # TODO 4: Describe what happens when the movement command is valid.
 # Include the room update and player output.
+
+SET current_room = next_room
+OUTPUT "You move to " + current_room
+
+ELSE
 
 # TODO 5: Describe what happens when the movement command is invalid.
 # Include the output the player should receive.
 
+OUTPUT "You cannot move in that direction."
+OUTPUT "Please choose another direction."
+
+END IF
+
 # TODO 6: Show how movement fits into repeated gameplay.
 # The final game continues accepting commands until a required ending occurs.
+
+WHILE current_room is not "Gigantasaurus Lair" OR 
+player has not completed the required ending 
+
+OUTPUT "Current room: " + current_room
+OUTPUT "Enter  direction to move."
+
+INPUT movement_command
+
+IF movement_command is correct direction from current_room THEN 
+  SET current_room = next_room
+  OUTPUT "YOU move to " + current_room 
+
+ELSE 
+  OUTPUT "You cannot move in that direction."
+END IF 
+
+END WHILE 
+
+OUTPUT "Congratulations! You completed your adventure!"
+
